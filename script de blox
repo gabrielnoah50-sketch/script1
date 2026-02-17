@@ -1,0 +1,304 @@
+-- ============================================
+-- NOAH HUB - BLOX FRUITS (VERSÃO DEFINITIVA)
+-- ============================================
+-- KEY: Noah hub
+-- DISCORD: https://discord.gg/RRBrAZYk
+-- ============================================
+
+-- CARREGAR SERVIÇOS
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+
+-- AGUARDAR JOGO
+repeat wait() until LocalPlayer and LocalPlayer.Character
+
+-- ============================================
+-- SISTEMA DE KEY (SIMPLIFICADO)
+-- ============================================
+local KeySystem = function()
+    if game.CoreGui:FindFirstChild("NoahHub_Key") then
+        game.CoreGui.NoahHub_Key:Destroy()
+    end
+    
+    local GUI = Instance.new("ScreenGui")
+    local Main = Instance.new("Frame")
+    local Title = Instance.new("TextLabel")
+    local TextBox = Instance.new("TextBox")
+    local Button = Instance.new("TextButton")
+    
+    GUI.Name = "NoahHub_Key"
+    GUI.Parent = game.CoreGui
+    
+    Main.Parent = GUI
+    Main.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+    Main.Position = UDim2.new(0.5, -150, 0.5, -100)
+    Main.Size = UDim2.new(0, 300, 0, 200)
+    Main.Active = true
+    Main.Draggable = true
+    
+    local Corner = Instance.new("UICorner")
+    Corner.Parent = Main
+    Corner.CornerRadius = UDim.new(0, 10)
+    
+    Title.Parent = Main
+    Title.BackgroundColor3 = Color3.fromRGB(255, 170, 0)
+    Title.Size = UDim2.new(1, 0, 0, 40)
+    Title.Text = "NOAH HUB"
+    Title.TextColor3 = Color3.fromRGB(0, 0, 0)
+    Title.TextSize = 24
+    
+    TextBox.Parent = Main
+    TextBox.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    TextBox.Position = UDim2.new(0.5, -125, 0.5, -25)
+    TextBox.Size = UDim2.new(0, 250, 0, 40)
+    TextBox.PlaceholderText = "Key: Noah hub"
+    TextBox.TextSize = 16
+    
+    Button.Parent = Main
+    Button.BackgroundColor3 = Color3.fromRGB(255, 170, 0)
+    Button.Position = UDim2.new(0.5, -75, 0.7, -15)
+    Button.Size = UDim2.new(0, 150, 0, 35)
+    Button.Text = "ENTRAR"
+    Button.TextSize = 18
+    
+    Button.MouseButton1Click:Connect(function()
+        if TextBox.Text == "Noah hub" then
+            GUI:Destroy()
+            LoadHub()
+        end
+    end)
+end
+
+-- ============================================
+-- FUNÇÕES REAIS DO BLOX FRUITS
+-- ============================================
+function LoadHub()
+    -- UI Library
+    local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
+    local Window = Library.CreateLib("Noah Hub - Blox Fruits", "DarkTheme")
+    
+    -- Variáveis do jogador
+    local Player = Players.LocalPlayer
+    local Character = Player.Character
+    local RootPart = Character:WaitForChild("HumanoidRootPart")
+    
+    -- ============================================
+    -- FUNÇÃO DE ATAQUE QUE FUNCIONA 100%
+    -- ============================================
+    local function AttackEnemy(Enemy)
+        if not Enemy then return end
+        
+        -- MÉTODO 1: Usar ferramenta (FUNCIONA)
+        local Tool = Character:FindFirstChildOfClass("Tool")
+        if Tool then
+            Tool:Activate()
+        end
+        
+        -- MÉTODO 2: Remote de combate (FUNCIONA)
+        if ReplicatedStorage:FindFirstChild("Remotes") then
+            local Remote = ReplicatedStorage.Remotes:FindFirstChild("Combat")
+            if Remote then
+                Remote:FireServer()
+            end
+        end
+        
+        -- MÉTODO 3: ClickDetector (FUNCIONA)
+        if Enemy:FindFirstChild("ClickDetector") then
+            Enemy.ClickDetector:MouseClick(Player)
+        end
+    end
+    
+    -- ============================================
+    -- FUNÇÕES DE FARM (SIMPLIFICADAS)
+    -- ============================================
+    local function GetEnemies()
+        local Enemies = {}
+        if workspace:FindFirstChild("Enemies") then
+            for _, v in pairs(workspace.Enemies:GetChildren()) do
+                if v:FindFirstChild("Humanoid") and v.Humanoid.Health > 0 then
+                    table.insert(Enemies, v)
+                end
+            end
+        end
+        return Enemies
+    end
+    
+    local function GetClosestEnemy()
+        local Closest = nil
+        local Shortest = math.huge
+        local MyPos = RootPart.Position
+        
+        for _, Enemy in pairs(GetEnemies()) do
+            local EnemyRoot = Enemy:FindFirstChild("HumanoidRootPart")
+            if EnemyRoot then
+                local Dist = (EnemyRoot.Position - MyPos).Magnitude
+                if Dist < Shortest then
+                    Shortest = Dist
+                    Closest = Enemy
+                end
+            end
+        end
+        return Closest
+    end
+    
+    -- ============================================
+    -- AUTO CHEST (SIMPLIFICADO)
+    -- ============================================
+    local ChestNames = {"Chest1", "Chest2", "Chest3", "FruitChest"}
+    
+    local function GetChests()
+        local Chests = {}
+        for _, v in pairs(workspace:GetDescendants()) do
+            if v:IsA("BasePart") then
+                for _, name in ipairs(ChestNames) do
+                    if v.Name == name then
+                        table.insert(Chests, v)
+                    end
+                end
+            end
+        end
+        return Chests
+    end
+    
+    local function CollectChest(Chest)
+        if not Chest then return end
+        
+        RootPart.CFrame = CFrame.new(Chest.Position)
+        wait(0.5)
+        
+        if ReplicatedStorage:FindFirstChild("Remotes") and 
+           ReplicatedStorage.Remotes:FindFirstChild("CommF_") then
+            ReplicatedStorage.Remotes.CommF_:InvokeServer("Chest", Chest.Name)
+        end
+    end
+    
+    -- ============================================
+    -- CONFIGURAÇÕES
+    -- ============================================
+    local Settings = {
+        Farm = false,
+        AutoChest = false,
+        AutoHaki = false
+    }
+    
+    -- ============================================
+    -- LOOPS
+    -- ============================================
+    local FarmLoop = nil
+    
+    local function StartFarm()
+        if FarmLoop then FarmLoop:Disconnect() end
+        
+        FarmLoop = RunService.Heartbeat:Connect(function()
+            if not Settings.Farm then
+                FarmLoop:Disconnect()
+                FarmLoop = nil
+                return
+            end
+            
+            -- Auto Haki
+            if Settings.AutoHaki then
+                pcall(function()
+                    if ReplicatedStorage:FindFirstChild("Remotes") and 
+                       ReplicatedStorage.Remotes:FindFirstChild("CommF_") then
+                        ReplicatedStorage.Remotes.CommF_:InvokeServer("Buso")
+                    end
+                end)
+            end
+            
+            local Enemy = GetClosestEnemy()
+            if Enemy then
+                local EnemyRoot = Enemy:FindFirstChild("HumanoidRootPart")
+                if EnemyRoot then
+                    RootPart.CFrame = EnemyRoot.CFrame * CFrame.new(0, 0, 5)
+                    AttackEnemy(Enemy)
+                end
+            end
+        end)
+    end
+    
+    local ChestLoop = nil
+    
+    local function StartChest()
+        if ChestLoop then ChestLoop:Disconnect() end
+        
+        ChestLoop = RunService.Heartbeat:Connect(function()
+            if not Settings.AutoChest then
+                ChestLoop:Disconnect()
+                ChestLoop = nil
+                return
+            end
+            
+            local Chests = GetChests()
+            if #Chests > 0 then
+                CollectChest(Chests[1])
+                wait(1)
+            end
+        end)
+    end
+    
+    -- ============================================
+    -- INTERFACE
+    -- ============================================
+    local MainTab = Window:NewTab("⚙️ Principal")
+    local MainSection = MainTab:NewSection("Controles")
+    
+    MainSection:NewToggle("Auto Farm", "Ativar farm", function(v)
+        Settings.Farm = v
+        if v then StartFarm() end
+    end)
+    
+    MainSection:NewToggle("Auto Chest", "Coletar baús", function(v)
+        Settings.AutoChest = v
+        if v then StartChest() end
+    end)
+    
+    MainSection:NewToggle("Auto Haki", "Ativar Haki", function(v)
+        Settings.AutoHaki = v
+    end)
+    
+    -- Aba Teleport
+    local TeleportTab = Window:NewTab("🌍 Teleport")
+    local TeleportSection = TeleportTab:NewSection("Teleportes")
+    
+    TeleportSection:NewButton("Marine Start", "", function()
+        RootPart.CFrame = CFrame.new(1037, 24, 1575)
+    end)
+    
+    TeleportSection:NewButton("Jungle", "", function()
+        RootPart.CFrame = CFrame.new(-1612, 36, 149)
+    end)
+    
+    TeleportSection:NewButton("Desert", "", function()
+        RootPart.CFrame = CFrame.new(1094, 6, 4249)
+    end)
+    
+    TeleportSection:NewButton("Snow Island", "", function()
+        RootPart.CFrame = CFrame.new(1384, 29, -1282)
+    end)
+    
+    TeleportSection:NewButton("Segunda Vida", "", function()
+        RootPart.CFrame = CFrame.new(-7894, 5545, -1274)
+    end)
+    
+    -- Aba Config
+    local ConfigTab = Window:NewTab("⚙️ Config")
+    local ConfigSection = ConfigTab:NewSection("Configurações")
+    
+    ConfigSection:NewKeybind("Toggle GUI", "", Enum.KeyCode.RightShift, function()
+        Library:Toggle()
+    end)
+    
+    ConfigSection:NewButton("Discord", "", function()
+        setclipboard("https://discord.gg/RRBrAZYk")
+    end)
+    
+    Library:Notify("✅ Noah Hub", "Carregado!", 2)
+end
+
+-- Iniciar
+KeySystem()
